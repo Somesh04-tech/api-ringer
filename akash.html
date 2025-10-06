@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Flask API Example</title>
+</head>
+<body>
+    <h1>Welcome to the Flasddddk API Alarm Example</h1>
+    
+    <!-- Button to trigger the greet API and play sound -->
+    <button onclick="triggerAlarm()">Click Me to Trigger Alarm</button>
+
+    <!-- Audio Element (hidden) -->
+    <audio id="alarmAudio" style="display: none;">
+        <source src="https://commondatastorage.googleapis.com/codeskulptor-assets/jump.ogg" type="audio/ogg">
+        Your browser does not support the audio tag.
+    </audio>
+
+    <script type="text/javascript">
+        function triggerAlarm() {
+            // Make the GET request to the Flask server
+            fetch('http://127.0.0.1:5000/greet', { method: 'GET' })
+                .then(response => response.text())  // Read the response as text
+                .then(data => {
+                    console.log(data);  // For debugging
+
+                    // Audio play logic
+                    var audio = document.getElementById('alarmAudio');
+                    audio.play()
+                        .then(() => {
+                            console.log("Sound is playing!");
+                        })
+                        .catch((error) => {
+                            console.error("Error playing the audio:", error);
+                        });
+                })
+                .catch(error => {
+                    console.error("Error occurred:", error);
+                });
+        }
+    </script>
+
+</body>
+</html>
